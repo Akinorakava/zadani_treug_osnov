@@ -1,52 +1,50 @@
 <!DOCTYPE html>
 <html lang="ru">
- <script>
-        MathJax = {
-            tex: {
-                inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']]
-            },
-            svg: { fontCache: 'global' }
-        };
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
 <head>
     <meta charset="UTF-8">
+    <!-- ВАЖНО: Эта строка заставляет телефон отображать сайт корректно -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Теория: Треугольники (7 класс)</title>
     <style>
+        /* Базовые настройки */
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             margin: 0;
-            padding: 20px;
+            padding: 10px; /* Уменьшен отступ для мобильных */
             min-height: 100vh;
+            color: #333;
         }
         .container {
             max-width: 900px;
             margin: 0 auto;
             background: white;
-            padding: 40px;
+            padding: 20px; /* Уменьшен внутренний отступ */
             border-radius: 15px;
             box-shadow: 0 10px 40px rgba(0,0,0,0.2);
         }
+
+        /* Заголовки */
         h1 {
             text-align: center;
             color: #667eea;
-            font-size: 2.5em;
+            font-size: 2em; /* Чуть меньше для телефона */
             margin-bottom: 10px;
             border-bottom: 3px solid #667eea;
             padding-bottom: 15px;
+            line-height: 1.2;
         }
         .subtitle {
             text-align: center;
             color: #666;
-            margin-bottom: 40px;
-            font-size: 1.1em;
+            margin-bottom: 30px;
+            font-size: 1em;
         }
+
+        /* Карточки теории */
         .theory-section {
-            margin-bottom: 35px;
-            padding: 25px;
+            margin-bottom: 25px;
+            padding: 20px;
             background: #f8f9fa;
             border-radius: 10px;
             border-left: 5px solid #667eea;
@@ -54,89 +52,109 @@
         .theory-section h2 {
             color: #667eea;
             margin-top: 0;
-            font-size: 1.5em;
+            font-size: 1.4em;
             display: flex;
             align-items: center;
             gap: 10px;
+            flex-wrap: wrap; /* Чтобы эмодзи переносился если нужно */
         }
         .theory-section h3 {
             color: #764ba2;
-            margin-top: 20px;
-            font-size: 1.2em;
+            margin-top: 15px;
+            font-size: 1.1em;
+        }
+
+        /* Блоки внутри карточек */
+        .definition, .theorem, .property, .tip {
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 0;
+            line-height: 1.5;
         }
         .definition {
             background: #e8f4f8;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 15px 0;
             border-left: 4px solid #3498db;
         }
         .theorem {
             background: #fff3cd;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 15px 0;
             border-left: 4px solid #f39c12;
         }
         .formula {
             background: #e8f5e9;
-            padding: 15px;
+            padding: 12px;
             border-radius: 8px;
-            margin: 15px 0;
+            margin: 12px 0;
             text-align: center;
-            font-size: 1.3em;
+            font-size: 1.1em; /* Адаптивный размер */
             font-weight: bold;
             color: #2c3e50;
             border: 2px solid #27ae60;
+            word-break: break-word; /* Перенос длинных формул */
         }
         .property {
             background: #fce4ec;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 15px 0;
             border-left: 4px solid #e91e63;
         }
+        .tip {
+            background: #e1f5fe;
+            border-left: 4px solid #0288d1;
+            font-style: italic;
+        }
+        .tip::before { content: "💡 "; }
+
+        /* Списки */
         ul {
-            line-height: 1.8;
+            line-height: 1.6;
             margin: 10px 0;
+            padding-left: 20px;
         }
-        li {
-            margin-bottom: 8px;
-        }
-        strong {
-            color: #2c3e50;
-        }
-        .emoji {
-            font-size: 1.3em;
+        li { margin-bottom: 6px; }
+
+        /* ТАБЛИЦА - Самое важное исправление для мобильных */
+        .table-wrapper {
+            overflow-x: auto; /* Горизонтальная прокрутка */
+            margin: 15px 0;
+            -webkit-overflow-scrolling: touch; /* Плавная прокрутка на iOS */
         }
         table {
             width: 100%;
             border-collapse: collapse;
-            margin: 15px 0;
+            min-width: 300px; /* Минимальная ширина, чтобы не сплющивало */
         }
         th, td {
             border: 1px solid #ddd;
-            padding: 12px;
+            padding: 10px;
             text-align: left;
+            font-size: 0.95em;
         }
         th {
             background: #667eea;
             color: white;
+            white-space: nowrap; /* Заголовки не переносятся */
         }
-        tr:nth-child(even) {
-            background: #f8f9fa;
-        }
-        .tip {
-            background: #e1f5fe;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 15px 0;
-            border-left: 4px solid #0288d1;
-            font-style: italic;
-        }
-        .tip::before {
-            content: "💡 ";
+
+        /* Кнопка перехода */
+        .nav-button {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 18px;
+            margin-top: 30px;
             font-size: 1.2em;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
+            box-sizing: border-box; /* Чтобы padding не ломал ширину */
+        }
+
+        /* Специальные стили для очень маленьких экранов */
+        @media (max-width: 480px) {
+            h1 { font-size: 1.6em; }
+            .theory-section { padding: 15px; }
+            .formula { font-size: 1em; }
         }
     </style>
 </head>
@@ -146,9 +164,9 @@
     <h1>📐 Теория: Треугольники</h1>
     <p class="subtitle">Справочник для решения задач (7 класс)</p>
 
-    <!-- 1. Определение треугольника -->
+    <!-- 1. Определение -->
     <div class="theory-section">
-        <h2><span class="emoji">🔺</span> 1. Определение треугольника</h2>
+        <h2><span>🔺</span> 1. Определение треугольника</h2>
         <div class="definition">
             <strong>Треугольник</strong> — это геометрическая фигура, полученная при пересечении трех отрезков с образованием трех вершин.
         </div>
@@ -164,7 +182,7 @@
 
     <!-- 2. Сумма углов -->
     <div class="theory-section">
-        <h2><span class="emoji">📏</span> 2. Сумма углов треугольника</h2>
+        <h2><span>📏</span> 2. Сумма углов треугольника</h2>
         <div class="theorem">
             <strong>Теорема:</strong> Сумма углов треугольника равна 180°.
         </div>
@@ -178,7 +196,7 @@
 
     <!-- 3. Теорема существования -->
     <div class="theory-section">
-        <h2><span class="emoji">✅</span> 3. Теорема существования треугольника</h2>
+        <h2><span>✅</span> 3. Теорема существования</h2>
         <p>Треугольник существует, если выполняются два условия:</p>
         
         <h3>Условие 1: По углам</h3>
@@ -186,7 +204,7 @@
             Сумма всех углов треугольника должна быть равна 180°.
         </div>
 
-        <h3>Условие 2: По сторонам (неравенство треугольника)</h3>
+        <h3>Условие 2: По сторонам (неравенство)</h3>
         <div class="theorem">
             <strong>Теорема:</strong> Сумма длин двух любых сторон должна быть всегда больше третьей стороны.
         </div>
@@ -200,31 +218,36 @@
         </div>
     </div>
 
-    <!-- 4. Типы треугольников по углам -->
+    <!-- 4. Типы треугольников -->
     <div class="theory-section">
-        <h2><span class="emoji">🎯</span> 4. Типы треугольников по углам</h2>
-        <table>
-            <tr>
-                <th>Тип</th>
-                <th>Характеристика</th>
-                <th>Пример</th>
-            </tr>
-            <tr>
-                <td><strong>Остроугольный</strong></td>
-                <td>Все углы острые (< 90°)</td>
-                <td>60°, 70°, 50°</td>
-            </tr>
-            <tr>
-                <td><strong>Прямоугольный</strong></td>
-                <td>Один угол = 90°, два острых</td>
-                <td>90°, 45°, 45°</td>
-            </tr>
-            <tr>
-                <td><strong>Тупоугольный</strong></td>
-                <td>Один угол тупой (> 90°), два острых</td>
-                <td>120°, 30°, 30°</td>
-            </tr>
-        </table>
+        <h2><span>🎯</span> 4. Типы треугольников по углам</h2>
+        
+        <!-- Обертка для прокрутки таблицы на телефоне -->
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>Тип</th>
+                    <th>Характеристика</th>
+                    <th>Пример</th>
+                </tr>
+                <tr>
+                    <td><strong>Остроугольный</strong></td>
+                    <td>Все углы острые (< 90°)</td>
+                    <td>60°, 70°, 50°</td>
+                </tr>
+                <tr>
+                    <td><strong>Прямоугольный</strong></td>
+                    <td>Один угол = 90°, два острых</td>
+                    <td>90°, 45°, 45°</td>
+                </tr>
+                <tr>
+                    <td><strong>Тупоугольный</strong></td>
+                    <td>Один угол тупой (> 90°), два острых</td>
+                    <td>120°, 30°, 30°</td>
+                </tr>
+            </table>
+        </div>
+        
         <div class="tip">
             В треугольнике не может быть более одного тупого или прямого угла!
         </div>
@@ -232,7 +255,7 @@
 
     <!-- 5. Внешний угол -->
     <div class="theory-section">
-        <h2><span class="emoji">↗️</span> 5. Внешний угол треугольника</h2>
+        <h2><span>↗️</span> 5. Внешний угол</h2>
         <div class="definition">
             <strong>Внешний угол</strong> — угол при вершине треугольника, образованный продолжением одной из сторон за пределы треугольника.
         </div>
@@ -250,7 +273,7 @@
 
     <!-- 6. Соотношение сторон и углов -->
     <div class="theory-section">
-        <h2><span class="emoji">⚖️</span> 6. Соотношение между сторонами и углами</h2>
+        <h2><span>⚖️</span> 6. Стороны и углы</h2>
         <div class="theorem">
             <strong>Теорема:</strong>
             <ul>
@@ -264,7 +287,7 @@
 
     <!-- 7. Равнобедренный треугольник -->
     <div class="theory-section">
-        <h2><span class="emoji">🔷</span> 7. Равнобедренный треугольник</h2>
+        <h2><span>🔷</span> 7. Равнобедренный треугольник</h2>
         <div class="definition">
             <strong>Равнобедренный треугольник</strong> — треугольник, у которого две стороны (боковые) равны.
         </div>
@@ -288,7 +311,7 @@
 
     <!-- 8. Равносторонний треугольник -->
     <div class="theory-section">
-        <h2><span class="emoji">💎</span> 8. Равносторонний треугольник</h2>
+        <h2><span>💎</span> 8. Равносторонний треугольник</h2>
         <div class="definition">
             <strong>Равносторонний треугольник</strong> — треугольник, у которого все три стороны равны.
         </div>
@@ -306,7 +329,7 @@
 
     <!-- 9. Периметр -->
     <div class="theory-section">
-        <h2><span class="emoji">📊</span> 9. Периметр треугольника</h2>
+        <h2><span>📊</span> 9. Периметр треугольника</h2>
         <div class="definition">
             <strong>Периметр</strong> — это сумма длин всех сторон треугольника.
         </div>
@@ -314,22 +337,22 @@
             P = a + b + c
         </div>
         
-        <h3>Периметр равностороннего треугольника:</h3>
+        <h3>Для равностороннего:</h3>
         <div class="formula">
             P = 3 × a<br>
             a = P ÷ 3
         </div>
 
-        <h3>Периметр равнобедренного треугольника:</h3>
+        <h3>Для равнобедренного:</h3>
         <div class="formula">
             P = 2a + b<br>
             (где a — боковая сторона, b — основание)
         </div>
     </div>
 
-    <!-- 10. Алгоритм решения задач -->
+    <!-- 10. Алгоритм -->
     <div class="theory-section">
-        <h2><span class="emoji">🎓</span> 10. Алгоритм решения задач</h2>
+        <h2><span>🎓</span> 10. Алгоритм решения</h2>
         
         <h3>Если даны углы:</h3>
         <ul>
@@ -362,7 +385,7 @@
 
     <!-- 11. Частые ошибки -->
     <div class="theory-section">
-        <h2><span class="emoji">⚠️</span> 11. Частые ошибки</h2>
+        <h2><span>⚠️</span> 11. Частые ошибки</h2>
         <ul>
             <li>❌ Сумма углов не равна 180° — треугольник не существует!</li>
             <li>❌ В тупоугольном треугольнике может быть только ОДИН тупой угол</li>
@@ -373,25 +396,11 @@
         </ul>
     </div>
 
-</div>
-<!-- Кнопка перехода к практическим заданиям -->
-<div style="text-align: center; margin: 50px 0 30px 0;">
-    <a href="praktika.html" style="
-        display: inline-block;
-        padding: 20px 50px;
-        font-size: 1.4em;
-        font-weight: bold;
-        color: white;
-        background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
-        border-radius: 50px;
-        text-decoration: none;
-        box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
-        transition: all 0.3s ease;
-        letter-spacing: 1px;
-    " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 10px 25px rgba(39, 174, 96, 0.6)';" 
-       onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 6px 20px rgba(39, 174, 96, 0.4)';">
+    <!-- Кнопка перехода -->
+    <a href="praktika.html" class="nav-button">
         🚀 Перейти к практическим заданиям →
     </a>
+
 </div>
 
 </body>
