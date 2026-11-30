@@ -247,7 +247,62 @@
                 </tr>
             </table>
         </div>
-        
+        <div style="display: flex; justify-content: space-around; flex-wrap: wrap; margin: 20px 0; gap: 20px;">
+    
+    <!-- Остроугольный -->
+    <div style="text-align: center; flex: 1; min-width: 200px;">
+        <svg width="200" height="150" viewBox="0 0 200 150">
+            <polygon points="100,20 30,130 170,130" 
+                     fill="#e8f5e9" 
+                     stroke="#27ae60" 
+                     stroke-width="2"/>
+            <text x="100" y="15" text-anchor="middle" font-size="12">A</text>
+            <text x="20" y="145" text-anchor="middle" font-size="12">B</text>
+            <text x="180" y="145" text-anchor="middle" font-size="12">C</text>
+            <text x="100" y="40" text-anchor="middle" font-size="11" fill="#27ae60">70°</text>
+            <text x="50" y="120" text-anchor="middle" font-size="11" fill="#27ae60">60°</text>
+            <text x="150" y="120" text-anchor="middle" font-size="11" fill="#27ae60">50°</text>
+        </svg>
+        <p><strong>Остроугольный</strong><br>Все углы < 90°</p>
+    </div>
+    
+    <!-- Прямоугольный -->
+    <div style="text-align: center; flex: 1; min-width: 200px;">
+        <svg width="200" height="150" viewBox="0 0 200 150">
+            <polygon points="40,130 40,30 170,130" 
+                     fill="#fff3cd" 
+                     stroke="#f39c12" 
+                     stroke-width="2"/>
+            <!-- Прямой угол -->
+            <rect x="40" y="110" width="20" height="20" fill="none" stroke="#f39c12" stroke-width="1.5"/>
+            <text x="30" y="25" text-anchor="middle" font-size="12">A</text>
+            <text x="30" y="145" text-anchor="middle" font-size="12">B</text>
+            <text x="180" y="145" text-anchor="middle" font-size="12">C</text>
+            <text x="55" y="40" text-anchor="middle" font-size="11" fill="#f39c12">90°</text>
+            <text x="130" y="120" text-anchor="middle" font-size="11" fill="#f39c12">45°</text>
+        </svg>
+        <p><strong>Прямоугольный</strong><br>Один угол = 90°</p>
+    </div>
+    
+    <!-- Тупоугольный -->
+    <div style="text-align: center; flex: 1; min-width: 200px;">
+        <svg width="200" height="150" viewBox="0 0 200 150">
+            <polygon points="60,30 30,130 170,130" 
+                     fill="#fce4ec" 
+                     stroke="#e91e63" 
+                     stroke-width="2"/>
+            <text x="60" y="20" text-anchor="middle" font-size="12">A</text>
+            <text x="20" y="145" text-anchor="middle" font-size="12">B</text>
+            <text x="180" y="145" text-anchor="middle" font-size="12">C</text>
+            <text x="60" y="45" text-anchor="middle" font-size="11" fill="#e91e63">120°</text>
+            <text x="50" y="120" text-anchor="middle" font-size="11" fill="#e91e63">30°</text>
+            <text x="150" y="120" text-anchor="middle" font-size="11" fill="#e91e63">30°</text>
+        </svg>
+        <p><strong>Тупоугольный</strong><br>Один угол > 90°</p>
+    </div>
+    
+</div>
+    
         <div class="tip">
             В треугольнике не может быть более одного тупого или прямого угла!
         </div>
