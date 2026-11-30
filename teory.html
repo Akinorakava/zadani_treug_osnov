@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Теория: Треугольники (7 класс)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 {
+            text-align: center;
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+        .theory-section {
+            margin-bottom: 35px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        .theory-section h2 {
+            color: #667eea;
+            margin-top: 0;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .theory-section h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            font-size: 1.2em;
+        }
+        .definition {
+            background: #e8f4f8;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
+        }
+        .theorem {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #f39c12;
+        }
+        .formula {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2c3e50;
+            border: 2px solid #27ae60;
+        }
+        .property {
+            background: #fce4ec;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #e91e63;
+        }
+        ul {
+            line-height: 1.8;
+            margin: 10px 0;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        strong {
+            color: #2c3e50;
+        }
+        .emoji {
+            font-size: 1.3em;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background: #667eea;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        .tip {
+            background: #e1f5fe;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #0288d1;
+            font-style: italic;
+        }
+        .tip::before {
+            content: "💡 ";
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📐 Теория: Треугольники</h1>
+    <p class="subtitle">Справочник для решения задач (7 класс)</p>
+
+    <!-- 1. Определение треугольника -->
+    <div class="theory-section">
+        <h2><span class="emoji">🔺</span> 1. Определение треугольника</h2>
+        <div class="definition">
+            <strong>Треугольник</strong> — это геометрическая фигура, полученная при пересечении трех отрезков с образованием трех вершин.
+        </div>
+        <ul>
+            <li><strong>ABC</strong> — обозначение треугольника</li>
+            <li><strong>AB, BC, CA</strong> — стороны треугольника</li>
+            <li><strong>A, B, C</strong> — вершины треугольника</li>
+            <li>Против стороны AB лежит угол C</li>
+            <li>Против стороны BC лежит угол A</li>
+            <li>Против стороны AC лежит угол B</li>
+        </ul>
+    </div>
+
+    <!-- 2. Сумма углов -->
+    <div class="theory-section">
+        <h2><span class="emoji">📏</span> 2. Сумма углов треугольника</h2>
+        <div class="theorem">
+            <strong>Теорема:</strong> Сумма углов треугольника равна 180°.
+        </div>
+        <div class="formula">
+            ∠A + ∠B + ∠C = 180°
+        </div>
+        <div class="tip">
+            Если сумма углов не равна 180°, такой треугольник не существует!
+        </div>
+    </div>
+
+    <!-- 3. Теорема существования -->
+    <div class="theory-section">
+        <h2><span class="emoji">✅</span> 3. Теорема существования треугольника</h2>
+        <p>Треугольник существует, если выполняются два условия:</p>
+        
+        <h3>Условие 1: По углам</h3>
+        <div class="theorem">
+            Сумма всех углов треугольника должна быть равна 180°.
+        </div>
+
+        <h3>Условие 2: По сторонам (неравенство треугольника)</h3>
+        <div class="theorem">
+            <strong>Теорема:</strong> Сумма длин двух любых сторон должна быть всегда больше третьей стороны.
+        </div>
+        <div class="formula">
+            a + b > c<br>
+            a + c > b<br>
+            b + c > a
+        </div>
+        <div class="tip">
+            Достаточно проверить сумму двух меньших сторон с наибольшей стороной!
+        </div>
+    </div>
+
+    <!-- 4. Типы треугольников по углам -->
+    <div class="theory-section">
+        <h2><span class="emoji">🎯</span> 4. Типы треугольников по углам</h2>
+        <table>
+            <tr>
+                <th>Тип</th>
+                <th>Характеристика</th>
+                <th>Пример</th>
+            </tr>
+            <tr>
+                <td><strong>Остроугольный</strong></td>
+                <td>Все углы острые (< 90°)</td>
+                <td>60°, 70°, 50°</td>
+            </tr>
+            <tr>
+                <td><strong>Прямоугольный</strong></td>
+                <td>Один угол = 90°, два острых</td>
+                <td>90°, 45°, 45°</td>
+            </tr>
+            <tr>
+                <td><strong>Тупоугольный</strong></td>
+                <td>Один угол тупой (> 90°), два острых</td>
+                <td>120°, 30°, 30°</td>
+            </tr>
+        </table>
+        <div class="tip">
+            В треугольнике не может быть более одного тупого или прямого угла!
+        </div>
+    </div>
+
+    <!-- 5. Внешний угол -->
+    <div class="theory-section">
+        <h2><span class="emoji">↗️</span> 5. Внешний угол треугольника</h2>
+        <div class="definition">
+            <strong>Внешний угол</strong> — угол при вершине треугольника, образованный продолжением одной из сторон за пределы треугольника.
+        </div>
+        <div class="theorem">
+            <strong>Теорема:</strong> Внешний угол треугольника равен сумме двух внутренних углов, не смежных с ним.
+        </div>
+        <div class="formula">
+            ∠внеш = ∠A + ∠B<br>
+            (если ∠внеш при вершине C)
+        </div>
+        <div class="property">
+            <strong>Свойство:</strong> Внутренний и внешний углы при одной вершине — смежные, их сумма = 180°.
+        </div>
+    </div>
+
+    <!-- 6. Соотношение сторон и углов -->
+    <div class="theory-section">
+        <h2><span class="emoji">⚖️</span> 6. Соотношение между сторонами и углами</h2>
+        <div class="theorem">
+            <strong>Теорема:</strong>
+            <ul>
+                <li>Против большей стороны лежит больший угол</li>
+                <li>Против большего угла лежит большая сторона</li>
+                <li>Против меньшей стороны лежит меньший угол</li>
+                <li>Против меньшего угла лежит меньшая сторона</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 7. Равнобедренный треугольник -->
+    <div class="theory-section">
+        <h2><span class="emoji">🔷</span> 7. Равнобедренный треугольник</h2>
+        <div class="definition">
+            <strong>Равнобедренный треугольник</strong> — треугольник, у которого две стороны (боковые) равны.
+        </div>
+        <div class="property">
+            <strong>Главное свойство:</strong> Углы при основании равнобедренного треугольника равны.
+        </div>
+        <div class="formula">
+            Если AB = BC, то ∠A = ∠C
+        </div>
+        <h3>Как находить углы:</h3>
+        <ul>
+            <li><strong>Известен угол при вершине:</strong><br>
+                Углы при основании = (180° − ∠вершины) ÷ 2</li>
+            <li><strong>Известен угол при основании:</strong><br>
+                Угол при вершине = 180° − 2 × ∠основания</li>
+        </ul>
+        <div class="tip">
+            Тупой угол в равнобедренном треугольнике всегда лежит при вершине (против основания)!
+        </div>
+    </div>
+
+    <!-- 8. Равносторонний треугольник -->
+    <div class="theory-section">
+        <h2><span class="emoji">💎</span> 8. Равносторонний треугольник</h2>
+        <div class="definition">
+            <strong>Равносторонний треугольник</strong> — треугольник, у которого все три стороны равны.
+        </div>
+        <div class="property">
+            <strong>Свойства:</strong>
+            <ul>
+                <li>Все углы равны по 60°</li>
+                <li>Является частным случаем равнобедренного треугольника</li>
+            </ul>
+        </div>
+        <div class="formula">
+            ∠A = ∠B = ∠C = 60°
+        </div>
+    </div>
+
+    <!-- 9. Периметр -->
+    <div class="theory-section">
+        <h2><span class="emoji">📊</span> 9. Периметр треугольника</h2>
+        <div class="definition">
+            <strong>Периметр</strong> — это сумма длин всех сторон треугольника.
+        </div>
+        <div class="formula">
+            P = a + b + c
+        </div>
+        
+        <h3>Периметр равностороннего треугольника:</h3>
+        <div class="formula">
+            P = 3 × a<br>
+            a = P ÷ 3
+        </div>
+
+        <h3>Периметр равнобедренного треугольника:</h3>
+        <div class="formula">
+            P = 2a + b<br>
+            (где a — боковая сторона, b — основание)
+        </div>
+    </div>
+
+    <!-- 10. Алгоритм решения задач -->
+    <div class="theory-section">
+        <h2><span class="emoji">🎓</span> 10. Алгоритм решения задач</h2>
+        
+        <h3>Если даны углы:</h3>
+        <ul>
+            <li>Проверь: сумма углов = 180°?</li>
+            <li>Если да — треугольник существует</li>
+            <li>Определи тип (остроугольный/прямоугольный/тупоугольный)</li>
+        </ul>
+
+        <h3>Если даны стороны:</h3>
+        <ul>
+            <li>Сложи две меньшие стороны</li>
+            <li>Сравни с наибольшей стороной</li>
+            <li>Если сумма > наибольшей — треугольник существует</li>
+        </ul>
+
+        <h3>Если нужно найти угол:</h3>
+        <ul>
+            <li>Используй сумму углов = 180°</li>
+            <li>Для равнобедренного — углы при основании равны</li>
+            <li>Для внешнего угла — сумма двух несмежных внутренних</li>
+        </ul>
+
+        <h3>Если нужно найти сторону:</h3>
+        <ul>
+            <li>Используй периметр: P = a + b + c</li>
+            <li>Для равностороннего: a = P ÷ 3</li>
+            <li>Для равнобедренного: боковая = (P − основание) ÷ 2</li>
+        </ul>
+    </div>
+
+    <!-- 11. Частые ошибки -->
+    <div class="theory-section">
+        <h2><span class="emoji">⚠️</span> 11. Частые ошибки</h2>
+        <ul>
+            <li>❌ Сумма углов не равна 180° — треугольник не существует!</li>
+            <li>❌ В тупоугольном треугольнике может быть только ОДИН тупой угол</li>
+            <li>❌ Не проверяешь неравенство треугольника при работе со сторонами</li>
+            <li>❌ В равнобедренном треугольнике путаешь основание и боковые стороны</li>
+            <li>❌ Забываешь, что равносторонний — это частный случай равнобедренного</li>
+            <li>❌ Не проверяешь, что получил ответ на вопрос задачи</li>
+        </ul>
+    </div>
+
+</div>
+
+</body>
+</html>

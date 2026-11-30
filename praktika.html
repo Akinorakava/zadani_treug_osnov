@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Домашнее задание: Треугольники (7 класс)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        .task-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            transition: transform 0.2s;
+        }
+        .task-card:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .task-title {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #2980b9;
+            margin-bottom: 10px;
+        }
+        .task-content {
+            margin-bottom: 15px;
+        }
+        input[type="text"], input[type="number"] {
+            padding: 8px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            width: 200px;
+            font-size: 1em;
+            margin-right: 10px;
+        }
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.9em;
+            transition: background 0.3s;
+        }
+        .btn-check {
+            background-color: #27ae60;
+            color: white;
+        }
+        .btn-check:hover {
+            background-color: #219150;
+        }
+        .btn-solution {
+            background-color: #f39c12;
+            color: white;
+            margin-left: 10px;
+        }
+        .btn-solution:hover {
+            background-color: #d35400;
+        }
+        .feedback {
+            margin-top: 10px;
+            font-weight: bold;
+            display: none;
+        }
+        .correct {
+            color: #27ae60;
+        }
+        .incorrect {
+            color: #c0392b;
+        }
+        .solution-box {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #fcf8e3;
+            border-left: 5px solid #f39c12;
+            display: none;
+            font-size: 0.95em;
+        }
+        .hint {
+            font-size: 0.85em;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📐 Домашнее задание: Треугольники</h1>
+    <p style="text-align: center; margin-bottom: 30px;">Решите задачи, введите ответы и нажмите "Проверить". Если возникнут трудности, откройте решение.</p>
+
+    <!-- Задача 1 -->
+    <div class="task-card" id="task1">
+        <div class="task-title">Задача 1. Нахождение неизвестного угла</div>
+        <div class="task-content">
+            В треугольнике $ABC$ известны два угла: $\angle A = 45^\circ$ и $\angle B = 60^\circ$. Найдите градусную меру третьего угла $\angle C$.
+        </div>
+        <input type="number" id="ans1" placeholder="Ответ в градусах">
+        <button class="btn-check" onclick="checkAnswer(1, 75)">Проверить</button>
+        <button class="btn-solution" onclick="toggleSolution(1)">Показать решение</button>
+        <div id="feed1" class="feedback"></div>
+        <div id="sol1" class="solution-box">
+            <strong>Решение:</strong><br>
+            Сумма углов треугольника равна $180^\circ$.<br>
+            $\angle C = 180^\circ - (\angle A + \angle B)$<br>
+            $\angle C = 180^\circ - (45^\circ + 60^\circ) = 180^\circ - 105^\circ = 75^\circ$.
+        </div>
+    </div>
+
+    <!-- Задача 2 -->
+    <div class="task-card" id="task2">
+        <div class="task-title">Задача 2. Проверка существования треугольника (по углам)</div>
+        <div class="task-content">
+            Могут ли существовать треугольники со следующими наборами углов? (Введите "Да" или "Нет")<br>
+            а) $30^\circ, 60^\circ, 90^\circ$<br>
+            б) $50^\circ, 50^\circ, 100^\circ$
+        </div>
+        <div style="margin-bottom: 10px;">
+            а) <input type="text" id="ans2a" placeholder="Да/Нет">
+        </div>
+        <div>
+            б) <input type="text" id="ans2b" placeholder="Да/Нет">
+        </div>
+        <br>
+        <button class="btn-check" onclick="checkAnswer2()">Проверить</button>
+        <button class="btn-solution" onclick="toggleSolution(2)">Показать решение</button>
+        <div id="feed2" class="feedback"></div>
+        <div id="sol2" class="solution-box">
+            <strong>Решение:</strong><br>
+            Сумма углов должна быть строго равна $180^\circ$.<br>
+            а) $30+60+90 = 180$. Ответ: <b>Да</b>.<br>
+            б) $50+50+100 = 200 \neq 180$. Ответ: <b>Нет</b>.
+        </div>
+    </div>
+
+    <!-- Задача 3 -->
+    <div class="task-card" id="task3">
+        <div class="task-title">Задача 3. Определение вида треугольника</div>
+        <div class="task-content">
+            Определите вид треугольника (остроугольный, прямоугольный или тупоугольный), если его углы:<br>
+            а) $40^\circ, 50^\circ, 90^\circ$<br>
+            б) $100^\circ, 40^\circ, 40^\circ$
+        </div>
+        <div style="margin-bottom: 10px;">
+            а) <input type="text" id="ans3a" placeholder="Вид треугольника">
+        </div>
+        <div>
+            б) <input type="text" id="ans3b" placeholder="Вид треугольника">
+        </div>
+        <br>
+        <button class="btn-check" onclick="checkAnswer3()">Проверить</button>
+        <button class="btn-solution" onclick="toggleSolution(3)">Показать решение</button>
+        <div id="feed3" class="feedback"></div>
+        <div id="sol3" class="solution-box">
+            <strong>Решение:</strong><br>
+            а) Есть угол $90^\circ$, значит треугольник <b>прямоугольный</b>.<br>
+            б) Есть угол $100^\circ$ (тупой, >90), значит треугольник <b>тупоугольный</b>.
+        </div>
+    </div>
+
+    <!-- Задача 4 -->
+    <div class="task-card" id="task4">
+        <div class="task-title">Задача 4. Теорема существования (по сторонам)</div>
+        <div class="task-content">
+            Можно ли построить треугольник со сторонами:<br>
+            а) 3 см, 4 см, 8 см?<br>
+            б) 5 см, 6 см, 10 см?
+        </div>
+        <div style="margin-bottom: 10px;">
+            а) <input type="text" id="ans4a" placeholder="Да/Нет">
+        </div>
+        <div>
+            б) <input type="text" id="ans4b" placeholder="Да/Нет">
+        </div>
+        <br>
+        <button class="btn-check" onclick="checkAnswer4()">Проверить</button>
+        <button class="btn-solution" onclick="toggleSolution(4)">Показать решение</button>
+        <div id="feed4" class="feedback"></div>
+        <div id="sol4" class="solution-box">
+            <strong>Решение:</strong><br>
+            Сумма двух меньших сторон должна быть больше третьей.<br>
+            а) $3 + 4 = 7$. $7 < 8$. Построить нельзя. Ответ: <b>Нет</b>.<br>
+            б) $5 + 6 = 11$. $11 > 10$. Построить можно. Ответ: <b>Да</b>.
+        </div>
+    </div>
+
+    <!-- Задача 5 -->
+    <div class="task-card" id="task5">
+        <div class="task-title">Задача 5. Внешний угол</div>
+        <div class="task-content">
+            Два внутренних угла треугольника равны $35^\circ$ и $75^\circ$. Найдите градусную меру внешнего угла при третьей вершине.
+        </div>
+        <input type="number" id="ans5" placeholder="Ответ в градусах">
+        <button class="btn-check" onclick="checkAnswer(5, 110)">Проверить</button>
+        <button class="btn-solution" onclick="toggleSolution(5)">Показать решение</button>
+        <div id="feed5" class="feedback"></div>
+        <div id="sol5" class="solution-box">
+            <strong>Решение:</strong><br>
+            Внешний угол равен сумме двух внутренних, не смежных с ним.<br>
+            $\alpha_{внеш} = 35^\circ + 75^\circ = 110^\circ$.
+        </div>
+    </div>
+
+    <!-- Задача 6 -->
+    <div class="task-card" id="task6">
+        <div class="task-title">Задача 6. Равнобедренный треугольник (Угол при основании)</div>
+        <div class="task-content">
+            В равнобедренном треугольнике угол при основании равен $70^\circ$. Найдите угол при вершине (против основания).
+        </div>
+        <input type="number" id="ans6" placeholder="Ответ в градусах">
+        <button class="btn-check" onclick="checkAnswer(6, 40)">Проверить</button>
+        <button class="btn-solution" onclick="toggleSolution(6)">Показать решение</button>
+        <div id="feed6" class="feedback"></div>
+        <div id="sol6" class="solution-box">
+            <strong>Решение:</strong><br>
+            Углы при основании равны ($70^\circ$ и $70^\circ$).<br>
+            Сумма углов $180^\circ$.<br>
+            Угол при вершине $= 180^\circ - (70^\circ + 70^\circ) = 180^\circ - 140^\circ = 40^\circ$.
+        </div>
+    </div>
+
+    <!-- Задача 7 -->
+    <div class="task-card" id="task7">
+        <div class="task-title">Задача 7. Равнобедренный треугольник (Угол при вершине)</div>
+        <div class="task-content">
+            В равнобедренном треугольнике угол при вершине равен $40^\circ$. Найдите углы при основании.
+        </div>
+        <input type="number" id="ans7" placeholder="Ответ в градусах">
+        <button class="btn-check" onclick="checkAnswer(7, 70)">Проверить</button>
+        <button class="btn-solution" onclick="toggleSolution(7)">Показать решение</button>
+        <div id="feed7" class="feedback"></div>
+        <div id="sol7" class="solution-box">
+            <strong>Решение:</strong><br>
+            Сумма углов при основании $= 180^\circ - 40^\circ = 140^\circ$.<br>
+            Так как углы при основании равны, делим пополам:<br>
+            $140^\circ / 2 = 70^\circ$.
+        </div>
+    </div>
+
+    <!-- Задача 8 -->
+    <div class="task-card" id="task8">
+        <div class="task-title">Задача 8. Равносторонний треугольник</div>
+        <div class="task-content">
+            Периметр равностороннего треугольника равен 24 см.<br>
+            а) Чему равна длина одной стороны?<br>
+            б) Чему равен каждый угол?
+        </div>
+        <div style="margin-bottom: 10px;">
+            а) Сторона: <input type="number" id="ans8a" placeholder="см">
+        </div>
+        <div>
+            б) Угол: <input type="number" id="ans8b" placeholder="градусов">
+        </div>
+        <br>
+        <button class="btn-check" onclick="checkAnswer8()">Проверить</button>
+        <button class="btn-solution" onclick="toggleSolution(8)">Показать решение</button>
+        <div id="feed8" class="feedback"></div>
+        <div id="sol8" class="solution-box">
+            <strong>Решение:</strong><br>
+            а) Стороны равны. $P = 3 \times a$. $a = 24 / 3 = 8$ см.<br>
+            б) В равностороннем треугольнике все углы равны $60^\circ$.
+        </div>
+    </div>
+
+    <!-- Задача 9 -->
+    <div class="task-card" id="task9">
+        <div class="task-title">Задача 9. Периметр произвольного треугольника</div>
+        <div class="task-content">
+            Сторона $AB = 12$ см. Сторона $BC$ на 3 см меньше $AB$. Сторона $AC$ в 2 раза больше $BC$. Найдите периметр.
+        </div>
+        <input type="number" id="ans9" placeholder="Ответ в см">
+        <button class="btn-check" onclick="checkAnswer(9, 39)">Проверить</button>
+        <button class="btn-solution" onclick="toggleSolution(9)">Показать решение</button>
+        <div id="feed9" class="feedback"></div>
+        <div id="sol9" class="solution-box">
+            <strong>Решение:</strong><br>
+            1) $BC = 12 - 3 = 9$ см.<br>
+            2) $AC = 9 \times 2 = 18$ см.<br>
+            3) Периметр $P = 12 + 9 + 18 = 39$ см.
+        </div>
+    </div>
+
+    <!-- Задача 10 -->
+    <div class="task-card" id="task10">
+        <div class="task-title">Задача 10. Комбинированная задача (Логика)</div>
+        <div class="task-content">
+            В равнобедренном треугольнике стороны равны 5 см и 12 см. Какой может быть периметр этого треугольника? (Рассмотрите оба случая и выберите тот, который существует).
+        </div>
+        <input type="number" id="ans10" placeholder="Ответ в см">
+        <button class="btn-check" onclick="checkAnswer(10, 29)">Проверить</button>
+        <button class="btn-solution" onclick="toggleSolution(10)">Показать решение</button>
+        <div id="feed10" class="feedback"></div>
+        <div id="sol10" class="solution-box">
+            <strong>Решение:</strong><br>
+            Возможны два варианта боковых сторон:<br>
+            1) Боковые по 5, основание 12. Проверка: $5+5=10$. $10 < 12$. Не существует.<br>
+            2) Боковые по 12, основание 5. Проверка: $12+5 > 12$. Существует.<br>
+            Периметр $= 12 + 12 + 5 = 29$ см.
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Функция для показа/скрытия решения
+    function toggleSolution(id) {
+        const solBox = document.getElementById('sol' + id);
+        if (solBox.style.display === 'block') {
+            solBox.style.display = 'none';
+        } else {
+            solBox.style.display = 'block';
+        }
+    }
+
+    // Универсальная проверка числового ответа
+    function checkAnswer(id, correctVal) {
+        const input = document.getElementById('ans' + id);
+        const feedback = document.getElementById('feed' + id);
+        const userVal = parseFloat(input.value.replace(',', '.')); // Заменяем запятую на точку
+
+        feedback.style.display = 'block';
+        
+        if (userVal === correctVal) {
+            feedback.textContent = "Верно! Молодец!";
+            feedback.className = "feedback correct";
+            input.style.borderColor = "#27ae60";
+        } else {
+            feedback.textContent = "Неверно. Попробуй еще раз или посмотри решение.";
+            feedback.className = "feedback incorrect";
+            input.style.borderColor = "#c0392b";
+        }
+    }
+
+    // Проверка задачи 2 (Да/Нет)
+    function checkAnswer2() {
+        const a = document.getElementById('ans2a').value.trim().toLowerCase();
+        const b = document.getElementById('ans2b').value.trim().toLowerCase();
+        const feedback = document.getElementById('feed2');
+        feedback.style.display = 'block';
+
+        if (a === 'да' && b === 'нет') {
+            feedback.textContent = "Все верно!";
+            feedback.className = "feedback correct";
+        } else {
+            feedback.textContent = "Ошибка. Проверь сумму углов.";
+            feedback.className = "feedback incorrect";
+        }
+    }
+
+    // Проверка задачи 3 (Текст)
+    function checkAnswer3() {
+        const a = document.getElementById('ans3a').value.trim().toLowerCase();
+        const b = document.getElementById('ans3b').value.trim().toLowerCase();
+        const feedback = document.getElementById('feed3');
+        feedback.style.display = 'block';
+
+        // Проверяем наличие ключевых слов
+        const isA_correct = a.includes('прямо');
+        const isB_correct = b.includes('тупо');
+
+        if (isA_correct && isB_correct) {
+            feedback.textContent = "Отлично! Типы определены верно.";
+            feedback.className = "feedback correct";
+        } else {
+            feedback.textContent = "Где-то ошибка. Вспомни определения углов.";
+            feedback.className = "feedback incorrect";
+        }
+    }
+
+    // Проверка задачи 4 (Да/Нет)
+    function checkAnswer4() {
+        const a = document.getElementById('ans4a').value.trim().toLowerCase();
+        const b = document.getElementById('ans4b').value.trim().toLowerCase();
+        const feedback = document.getElementById('feed4');
+        feedback.style.display = 'block';
+
+        if (a === 'нет' && b === 'да') {
+            feedback.textContent = "Правильно! Неравенство треугольника учтено.";
+            feedback.className = "feedback correct";
+        } else {
+            feedback.textContent = "Ошибка. Помни: сумма двух меньших сторон должна быть больше третьей.";
+            feedback.className = "feedback incorrect";
+        }
+    }
+
+    // Проверка задачи 8 (Комплексная)
+    function checkAnswer8() {
+        const a = parseFloat(document.getElementById('ans8a').value);
+        const b = parseFloat(document.getElementById('ans8b').value);
+        const feedback = document.getElementById('feed8');
+        feedback.style.display = 'block';
+
+        if (a === 8 && b === 60) {
+            feedback.textContent = "Верно!";
+            feedback.className = "feedback correct";
+        } else {
+            feedback.textContent = "Ошибка в одном из пунктов.";
+            feedback.className = "feedback incorrect";
+        }
+    }
+</script>
+
+</body>
+</html>
