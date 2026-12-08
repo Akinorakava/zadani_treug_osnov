@@ -315,7 +315,7 @@
     <div class="task-card" id="task10">
         <div class="task-title">Задача 10. Комбинированная задача (Логика)</div>
         <div class="task-content">
-            В равнобедренном треугольнике стороны равны 5 см и 12 см. Какой может быть периметр этого треугольника? (Рассмотрите оба случая и выберите тот, который существует).
+            В равнобедренном треугольнике стороны равны 5 см и 12 см. Какой может быть периметр этого треугольника?
         </div>
         <input type="number" id="ans10" placeholder="Ответ в см">
         <button class="btn-check" onclick="checkAnswer(10, 29)">Проверить</button>
@@ -323,135 +323,152 @@
         <div id="feed10" class="feedback"></div>
         <div id="sol10" class="solution-box">
             <strong>Решение:</strong><br>
-            Возможны два варианта боковых сторон:<br>
-            1) Боковые по 5, основание 12. Проверка: $5+5=10$. $10 < 12$. Не существует.<br>
-            2) Боковые по 12, основание 5. Проверка: $12+5 > 12$. Существует.<br>
+            1) Боковые по 5, основание 12. $5+5=10 < 12$. Не существует.<br>
+            2) Боковые по 12, основание 5. $12+5 > 12$. Существует.<br>
             Периметр $= 12 + 12 + 5 = 29$ см.
         </div>
     </div>
 
+    <!-- Кнопка отправки -->
+    <button id="sendBtn" class="send-btn" onclick="sendToTeacher()">
+        📨 Отправить результаты учителю
+    </button>
+    <div id="sendStatus" class="status-message"></div>
+
+    <!-- Кнопка возврата к теории -->
+    <a href="teory.html" class="nav-button">← Вернуться к теории</a>
 </div>
 
 <script>
-    // Функция для показа/скрытия решения
+    // ⚠️ ЗАМЕНИ эти значения на свои!
+    const BOT_TOKEN = 'ВСТАВЬ_СЮДА_ТОКЕН_БОТА';
+    const CHAT_ID = '1856538518';
+    
+    let checkedTasks = new Set();
+
     function toggleSolution(id) {
         const solBox = document.getElementById('sol' + id);
-        if (solBox.style.display === 'block') {
-            solBox.style.display = 'none';
-        } else {
-            solBox.style.display = 'block';
-        }
+        solBox.style.display = solBox.style.display === 'block' ? 'none' : 'block';
     }
 
-    // Универсальная проверка числового ответа
     function checkAnswer(id, correctVal) {
         const input = document.getElementById('ans' + id);
         const feedback = document.getElementById('feed' + id);
-        const userVal = parseFloat(input.value.replace(',', '.')); // Заменяем запятую на точку
-
+        const userVal = parseFloat(input.value.replace(',', '.'));
         feedback.style.display = 'block';
-        
+        checkedTasks.add(id);
         if (userVal === correctVal) {
-            feedback.textContent = "Верно! Молодец!";
+            feedback.textContent = "✓ Верно!";
             feedback.className = "feedback correct";
             input.style.borderColor = "#27ae60";
         } else {
-            feedback.textContent = "Неверно. Попробуй еще раз или посмотри решение.";
+            feedback.textContent = "✗ Неверно. Попробуй ещё раз.";
             feedback.className = "feedback incorrect";
             input.style.borderColor = "#c0392b";
         }
+        updateScore();
     }
 
-    // Проверка задачи 2 (Да/Нет)
     function checkAnswer2() {
         const a = document.getElementById('ans2a').value.trim().toLowerCase();
         const b = document.getElementById('ans2b').value.trim().toLowerCase();
         const feedback = document.getElementById('feed2');
         feedback.style.display = 'block';
-
+        checkedTasks.add(2);
         if (a === 'да' && b === 'нет') {
-            feedback.textContent = "Все верно!";
+            feedback.textContent = "✓ Все верно!";
             feedback.className = "feedback correct";
         } else {
-            feedback.textContent = "Ошибка. Проверь сумму углов.";
+            feedback.textContent = "✗ Ошибка. Проверь сумму углов.";
             feedback.className = "feedback incorrect";
         }
+        updateScore();
     }
 
-    // Проверка задачи 3 (Текст)
     function checkAnswer3() {
         const a = document.getElementById('ans3a').value.trim().toLowerCase();
         const b = document.getElementById('ans3b').value.trim().toLowerCase();
         const feedback = document.getElementById('feed3');
         feedback.style.display = 'block';
-
-        // Проверяем наличие ключевых слов
-        const isA_correct = a.includes('прямо');
-        const isB_correct = b.includes('тупо');
-
-        if (isA_correct && isB_correct) {
-            feedback.textContent = "Отлично! Типы определены верно.";
+        checkedTasks.add(3);
+        if (a.includes('прямо') && b.includes('тупо')) {
+            feedback.textContent = "✓ Отлично!";
             feedback.className = "feedback correct";
         } else {
-            feedback.textContent = "Где-то ошибка. Вспомни определения углов.";
+            feedback.textContent = "✗ Ошибка.";
             feedback.className = "feedback incorrect";
         }
+        updateScore();
     }
 
-    // Проверка задачи 4 (Да/Нет)
     function checkAnswer4() {
         const a = document.getElementById('ans4a').value.trim().toLowerCase();
         const b = document.getElementById('ans4b').value.trim().toLowerCase();
         const feedback = document.getElementById('feed4');
         feedback.style.display = 'block';
-
+        checkedTasks.add(4);
         if (a === 'нет' && b === 'да') {
-            feedback.textContent = "Правильно! Неравенство треугольника учтено.";
+            feedback.textContent = "✓ Правильно!";
             feedback.className = "feedback correct";
         } else {
-            feedback.textContent = "Ошибка. Помни: сумма двух меньших сторон должна быть больше третьей.";
+            feedback.textContent = "✗ Ошибка.";
             feedback.className = "feedback incorrect";
         }
+        updateScore();
     }
 
-    // Проверка задачи 8 (Комплексная)
     function checkAnswer8() {
         const a = parseFloat(document.getElementById('ans8a').value);
         const b = parseFloat(document.getElementById('ans8b').value);
         const feedback = document.getElementById('feed8');
         feedback.style.display = 'block';
-
+        checkedTasks.add(8);
         if (a === 8 && b === 60) {
-            feedback.textContent = "Верно!";
+            feedback.textContent = "✓ Верно!";
             feedback.className = "feedback correct";
         } else {
-            feedback.textContent = "Ошибка в одном из пунктов.";
+            feedback.textContent = "✗ Ошибка в одном из пунктов.";
             feedback.className = "feedback incorrect";
         }
+        updateScore();
     }
-</script>
-<!-- Кнопка возврата к теории -->
-<div style="text-align: center; margin-bottom: 20px;">
-    <a href="teory.html" style="
-        display: inline-block;
-        padding: 12px 30px;
-        font-size: 1em;
-        font-weight: bold;
-        color: #667eea;
-        background: white;
-        border: 2px solid #667eea;
-        border-radius: 50px;
-        text-decoration: none;
-        transition: all 0.3s ease;
-    " onmouseover="this.style.background='#667eea'; this.style.color='white';" 
-       onmouseout="this.style.background='white'; this.style.color='#667eea';">
-        ← Вернуться к теории
-    </a>
-</div>
-<!-- Кнопка отправки ответов учителю -->
-<div style="text-align: center; margin: 40px 0;">
-    <button onclick="sendToTeacher()" style="
-           // Отправка результатов учителю с проверкой
+
+    function updateScore() {
+        let correct = 0;
+        for (let id of checkedTasks) {
+            const feedback = document.getElementById('feed' + id);
+            if (feedback && feedback.className.includes('correct')) correct++;
+        }
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        if (checkedTasks.size > 0) {
+            scoreDisplay.style.display = 'block';
+            scoreDisplay.textContent = `✓ Правильных ответов: ${correct} из 10`;
+        }
+    }
+
+    // Вспомогательные функции проверки
+    function checkValue(id, correctVal) {
+        const input = document.getElementById('ans' + id);
+        if (!input || !input.value) return false;
+        return parseFloat(input.value.replace(',', '.')) === correctVal;
+    }
+    function checkValueNum(elemId, correctVal) {
+        const input = document.getElementById(elemId);
+        if (!input || !input.value) return false;
+        return parseFloat(input.value.replace(',', '.')) === correctVal;
+    }
+    function checkText(elemId, expected) {
+        const input = document.getElementById(elemId);
+        if (!input || !input.value) return false;
+        return input.value.trim().toLowerCase() === expected;
+    }
+    function checkTextContains(elemId, keyword) {
+        const input = document.getElementById(elemId);
+        if (!input || !input.value) return false;
+        return input.value.trim().toLowerCase().includes(keyword);
+    }
+
+    // Отправка результатов учителю
     function sendToTeacher() {
         const sendBtn = document.getElementById('sendBtn');
         const statusEl = document.getElementById('sendStatus');
@@ -469,7 +486,6 @@
         statusEl.textContent = '⏳ Отправляю результаты...';
         statusEl.style.color = '#0088cc';
 
-        // Собираем ответы и проверяем их корректность
         const results = [
             { task: 'Задача 1', val: document.getElementById('ans1')?.value, correct: checkValue(1, 75) },
             { task: 'Задача 2а', val: document.getElementById('ans2a')?.value, correct: checkText('ans2a', 'да') },
@@ -494,9 +510,7 @@
             const answer = r.val ? r.val.trim() : '—';
             const isCorrect = r.correct && answer !== '—';
             const mark = isCorrect ? '✅' : '❌';
-            
             if (isCorrect) correctCount++;
-            
             message += `${mark} *${r.task}:* ${answer}\n`;
         }
 
@@ -534,31 +548,7 @@
             sendBtn.textContent = '📨 Отправить результаты учителю';
         });
     }
-
-    // Вспомогательные функции проверки для отправки
-    function checkValue(id, correctVal) {
-        const input = document.getElementById('ans' + id);
-        if (!input || !input.value) return false;
-        return parseFloat(input.value.replace(',', '.')) === correctVal;
-    }
-
-    function checkValueNum(elemId, correctVal) {
-        const input = document.getElementById(elemId);
-        if (!input || !input.value) return false;
-        return parseFloat(input.value.replace(',', '.')) === correctVal;
-    }
-
-    function checkText(elemId, expected) {
-        const input = document.getElementById(elemId);
-        if (!input || !input.value) return false;
-        return input.value.trim().toLowerCase() === expected;
-    }
-
-    function checkTextContains(elemId, keyword) {
-        const input = document.getElementById(elemId);
-        if (!input || !input.value) return false;
-        return input.value.trim().toLowerCase().includes(keyword);
-    }
 </script>
+
 </body>
 </html>
