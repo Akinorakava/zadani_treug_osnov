@@ -448,5 +448,89 @@
         ← Вернуться к теории
     </a>
 </div>
+<!-- Кнопка отправки ответов учителю -->
+<div style="text-align: center; margin: 40px 0;">
+    <button onclick="sendToTeacher()" style="
+        padding: 18px 40px;
+        font-size: 1.2em;
+        font-weight: bold;
+        color: white;
+        background: linear-gradient(135deg, #0088cc 0%, #005f8f 100%);
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: 0 6px 20px rgba(0,136,204,0.4);
+        transition: all 0.3s ease;
+    " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 10px 25px rgba(0,136,204,0.6)';" 
+       onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 6px 20px rgba(0,136,204,0.4)';">
+        📨 Отправить ответы учителю
+    </button>
+    <p id="sendStatus" style="margin-top: 15px; font-weight: bold; display: none;"></p>
+</div>
+
+<script>
+    // ⚠️ ЗАМЕНИ эти значения на свои!
+    const BOT_TOKEN = '123456789:ABCdefGHIjklMNOpqrsTUVwxyz';
+    const CHAT_ID = '1856538518';
+
+    function sendToTeacher() {
+        const statusEl = document.getElementById('sendStatus');
+        statusEl.style.display = 'block';
+        statusEl.textContent = '⏳ Отправляю ответы...';
+        statusEl.style.color = '#0088cc';
+
+        // Собираем все ответы ученика
+        const answers = {
+            'Задача 1': document.getElementById('ans1')?.value || '—',
+            'Задача 2а': document.getElementById('ans2a')?.value || '—',
+            'Задача 2б': document.getElementById('ans2b')?.value || '—',
+            'Задача 3а': document.getElementById('ans3a')?.value || '—',
+            'Задача 3б': document.getElementById('ans3b')?.value || '—',
+            'Задача 4а': document.getElementById('ans4a')?.value || '—',
+            'Задача 4б': document.getElementById('ans4b')?.value || '—',
+            'Задача 5': document.getElementById('ans5')?.value || '—',
+            'Задача 6': document.getElementById('ans6')?.value || '—',
+            'Задача 7': document.getElementById('ans7')?.value || '—',
+            'Задача 8а': document.getElementById('ans8a')?.value || '—',
+            'Задача 8б': document.getElementById('ans8b')?.value || '—',
+            'Задача 9': document.getElementById('ans9')?.value || '—',
+            'Задача 10': document.getElementById('ans10')?.value || '—',
+        };
+
+        // Формируем красивое сообщение
+        let message = '📐 *Новые ответы ученика*\n\n';
+        for (const [task, answer] of Object.entries(answers)) {
+            message += `*${task}:* ${answer}\n`;
+        }
+        message += `\n📅 Дата: ${new Date().toLocaleString('ru-RU')}`;
+
+        // Отправляем в Telegram
+        const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+        
+        fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chat_id: CHAT_ID,
+                text: message,
+                parse_mode: 'Markdown'
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.ok) {
+                statusEl.textContent = '✅ Ответы успешно отправлены!';
+                statusEl.style.color = '#27ae60';
+            } else {
+                statusEl.textContent = '❌ Ошибка отправки. Проверь настройки.';
+                statusEl.style.color = '#c0392b';
+            }
+        })
+        .catch(error => {
+            statusEl.textContent = '❌ Ошибка сети. Проверь интернет.';
+            statusEl.style.color = '#c0392b';
+        });
+    }
+</script>
 </body>
 </html>
